@@ -1,0 +1,145 @@
+/* Only in the Android app (html.handy): white paper, blue pen, yellow marker for the gap you are in.
+   One exercise fills the screen, and what you tap is at the bottom, near the thumb. */
+.handy{--desk:#eef2f6;--night:#fff;--line:#d0d9e1;--soft:#526170;--paper:#fff;--ink:#15202b;--rule:#dbe2e9;--quiet:#526170;--pen:#1746b5;--gold:#1746b5;--on:#fff;
+  --good:#126a38;--goodbg:#dcf2e4;--bad:#b3261e;--badbg:#fbe3e0;--teach:#eaf0fb;--mark:#ffec9e;--press:#e3ebfa;
+  --ui:system-ui,Roboto,sans-serif;--exam:system-ui,Roboto,sans-serif;--hand:system-ui,Roboto,sans-serif;--fuss:56px;--dock:0px;
+  color-scheme:light;scroll-padding-top:66px;-webkit-tap-highlight-color:transparent}
+@media (prefers-color-scheme:dark){.handy{--desk:#0f161c;--night:#18222a;--line:#33434f;--soft:#a5b5c1;--paper:#1a252d;--ink:#e8eef2;--rule:#33434f;--quiet:#a5b5c1;--pen:#a9c4ff;--gold:#a9c4ff;--on:#0d1b3d;
+  --good:#7fd8a1;--goodbg:#163a27;--bad:#ffa197;--badbg:#47221e;--teach:#1f2c40;--mark:#5a4a10;--press:#26364a;color-scheme:dark}}
+.handy.tief{--fuss:0px}
+.handy.tief:has(#fuss:not([hidden])){--fuss:76px}
+.handy body{color:var(--ink)}
+.handy :is(button,.w):hover{background:unset}
+.handy button:active{transform:scale(.98)}
+/* bars */
+.handy #top{flex-wrap:nowrap;gap:10px;height:56px;padding:0 6px 0 18px;border-bottom:1px solid var(--line)}
+.handy #top strong{font-size:19px;font-weight:700;margin-right:auto}
+.handy #rest{font-size:14px;white-space:nowrap}
+/* the countdown stands on the first page; elsewhere there is no room for it */
+.handy.anders #rest{display:none}
+.handy #mehrBtn{background:none;border:0;min-height:48px;padding:0 12px;color:var(--pen);font-weight:600}
+.handy #zurueck,.handy #wo{display:none}
+.handy.tief #top{padding-left:4px}
+.handy.tief #top :is(strong,nav,#mehrBtn){display:none}
+.handy.tief #rest{margin-right:14px}
+.handy.tief #wo{display:block;font-size:18px;margin-right:auto}
+.handy.tief #zurueck{display:grid;place-items:center;width:48px;height:48px;background:none;border:0}
+.handy #zurueck::before{content:"";width:11px;height:11px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(3px) rotate(45deg)}
+.handy #top nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--night);border-top:1px solid var(--line)}
+.handy #top nav button{min-height:56px;padding:0 2px;border-radius:0;font-size:13.5px;color:var(--soft)}
+.handy #top nav [aria-current=page]{background:none;color:var(--pen);font-weight:700;box-shadow:inset 0 3px 0 var(--pen)}
+.handy.leer #top :is(nav,#rest){display:none}
+#fuss{position:fixed;left:0;right:0;bottom:0;z-index:24;padding:12px 16px;background:var(--night);border-top:1px solid var(--line)}
+#fuss .go{width:100%}
+.handy main{padding:20px 16px calc(var(--fuss) + 32px)}
+.handy .go{background:var(--pen)!important;color:var(--on);min-height:52px;border-radius:12px;font-size:17px}
+.handy .b,.handy .ton{min-height:46px;border-radius:12px;border-color:var(--line);white-space:normal}
+.handy .ton,.handy .ton.dunkel{background:var(--paper);color:var(--pen);border-color:var(--line)}
+/* today */
+.handy .kopf h1,.handy .seite h1{font-size:30px;letter-spacing:-.02em}
+.handy .kopf p,.handy .seite>p{font-size:16px;margin-top:4px}
+.handy .tage:not(.auf){display:grid;grid-template-columns:repeat(41,1fr);gap:2px;margin:18px 0 26px;padding:8px 0}
+.handy .tage:not(.auf) :is(div,ol,li){display:contents}.handy .tage:not(.auf) small{display:none}
+.handy .tage:not(.auf) :is(button,span){width:auto;height:14px;border:0;border-radius:2px;background:var(--line);font-size:0;pointer-events:none}
+.handy .tage:not(.auf) .teil{background:linear-gradient(to top,#2f8a55 50%,var(--line) 50%)}.handy .tage:not(.auf) .voll{background:#2f8a55}
+.handy .tage:not(.auf) .jetzt{outline:2px solid var(--pen);outline-offset:1px}.handy .tage:not(.auf) .ziel{background:var(--pen);padding:0}
+.handy .tage.auf{margin:16px 0 24px}.handy .tage.auf :is(button,span){height:36px;width:34px}.handy .tage.auf .ziel{width:auto}
+.handy .tage .jetzt{border-color:var(--pen);color:var(--ink)}.handy .tage .voll{color:#fff}
+.handy .plan{display:grid;grid-template-columns:1fr;gap:10px;margin:0;border:0;background:none;counter-reset:n}
+.handy .plan li{counter-increment:n}
+.handy .plan button{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;min-height:72px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.handy .plan button::before{content:counter(n);grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--desk);color:var(--soft);font-weight:700}
+.handy .plan b{font-size:17px;align-self:end}.handy .plan small{align-self:start}
+.handy .plan b:only-of-type::after{content:none}
+.handy .plan .ok button::before{content:"✓";background:var(--goodbg);color:var(--good)}
+.handy .plan .naechste button{background:var(--pen);border-color:var(--pen);color:var(--on);min-height:88px}
+.handy .plan .naechste small{color:inherit;opacity:.88}.handy .plan .naechste button::before{background:var(--on);color:var(--pen)}
+/* one exercise */
+.handy section.blatt{display:none;margin:0}
+.handy section.blatt.jetzt,.handy #ende:not([hidden]){display:flex;flex-direction:column}
+.handy #ende{margin-top:28px}.handy.tief .kopf,.handy.tief .seite>.b:first-child{display:none}
+.handy .vor{display:block;margin-bottom:16px}.handy .vor h2{font-size:22px;font-weight:700}
+.handy .vor .zahl,.handy .vor .rechts{display:none}.handy #ende .zahl{display:none}
+.handy .vor .wer{font-size:15.5px;margin-top:4px}
+.handy .arbeit{display:block;padding-bottom:var(--dock)}
+.handy .papier{padding:20px 18px 14px;border-radius:14px;border:1px solid var(--line);box-shadow:none;font-size:17px;line-height:1.95}
+.handy .papier li{line-height:1.5}
+.handy .luecke{min-width:74px;min-height:34px;border-bottom-color:var(--quiet);background:var(--desk);border-radius:6px 6px 0 0;color:var(--quiet)}
+.handy .luecke.voll{font:700 17px/1.4 var(--exam);color:var(--pen)}
+.handy .luecke.hier{background:var(--mark);color:var(--ink);box-shadow:none;border-bottom:3px solid var(--pen)}
+.handy .luecke.gut{background:var(--goodbg);color:var(--good)}.handy .luecke.schlecht{background:var(--badbg);color:var(--good)}
+.handy .s.liest{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
+/* the answers, always at the bottom */
+.handy .neben{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:22;display:flex;flex-direction:column;gap:8px;max-height:64vh;overflow-y:auto;padding:0 14px 12px;background:var(--night);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0b1a2a1f}
+.handy .geloest .neben,.handy .bogen{display:none}
+.griff{position:sticky;top:0;z-index:1;flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;background:var(--night);border:0;text-align:left}
+.griff span{color:var(--soft);font-size:14px}
+.griff::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:translateY(-3px) rotate(45deg)}
+.klein .griff::after{transform:translateY(2px) rotate(225deg)}
+.klein .kasten,.klein .hilfe{display:none!important}
+.handy .kasten{padding:0;background:none;color:var(--ink);overflow:visible}
+.handy .woerter{gap:6px}
+.handy .woerter button,.handy .wahl button{min-height:44px;align-items:center;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:15.5px}
+.handy .woerter button>b,.handy .wahl button>b{color:var(--soft);font-weight:500}
+.handy .woerter button:active,.handy .wahl button:active{background:var(--press)}
+.handy .woerter .weg{background:var(--desk);color:var(--quiet)}
+.handy .wahl>li{display:none;border:0;padding:0}.handy .wahl>li.hier{display:block}.handy .wahl>li>b{display:none}
+.handy .wahl>li>div{display:grid;gap:6px}
+.handy .wahl button{min-height:48px;font-size:16px}
+.handy .wahl [aria-pressed=true]{background:var(--press);border-color:var(--pen);color:var(--pen)}
+.handy .hilfe{order:2;border-left:0;padding:10px 12px;border-radius:10px;background:var(--teach);font-size:15px}
+.handy .tun{order:3;flex-wrap:nowrap;position:sticky;bottom:-12px;margin:0 0 -12px;padding-bottom:12px;background:var(--night)}.handy .tun .go{flex:1}
+.handy section:not(.alles) .tun .go{background:none!important;color:var(--pen);border:1.5px solid var(--pen)}
+/* after checking: result, listen, letter, reasons */
+.handy .punkte{order:-1;margin:0 0 14px;gap:2px 14px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.handy .punkte strong{flex-basis:100%;font-size:26px;font-weight:700}
+.handy .geloest .unten{order:-1;margin:0 0 14px;gap:8px}.handy .geloest .unten>*{flex:1 1 100%;justify-content:center}
+.handy .geloest .vor{order:-2}
+.handy .warum{margin-top:14px;border:1px solid var(--line);border-radius:14px}
+.handy .warum>li{padding:14px 18px}.handy .warum>li.liest{background:var(--mark)}
+.handy .warum .mehr{color:var(--pen);min-height:44px}
+.handy .warum .text{margin:6px 0 0}
+/* cards: question on top, answers below, the result comes up from the bottom */
+.handy .karte{padding:18px;border:1px solid var(--line);border-radius:14px}
+.handy .karte .frage{font-size:19px}.handy .karte .gross{font-size:28px;overflow-wrap:anywhere}
+.handy .antworten{display:grid;gap:8px}
+.handy .antworten button{min-height:52px;background:var(--paper);border-color:var(--line);border-radius:12px;font-size:16.5px}
+.handy .antworten.kat{grid-template-columns:1fr 1fr}.handy .antworten.kat button{padding:8px 12px;font-size:15px;line-height:1.3}
+.handy .antworten .gut{background:var(--goodbg);border-color:var(--good)}.handy .antworten .schlecht{background:var(--badbg);border-color:var(--bad)}
+.handy .karte:has(.antworten) .sagt{position:fixed;left:0;right:0;bottom:0;z-index:26;margin:0;padding:18px 18px 14px;border-top:3px solid var(--good);background:var(--night);box-shadow:0 -8px 30px #0b1a2a33;max-height:60vh;overflow:auto}
+.handy .karte:has(.schlecht) .sagt{border-top-color:var(--bad)}
+.handy .karte:has(.gut) .sagt strong{color:var(--good)}.handy .karte:has(.schlecht) .sagt strong{color:var(--bad)}
+.handy .sagt .go{width:100%}
+.handy .karte:has(.sagt:not([hidden])){margin-bottom:38vh}
+@media (prefers-reduced-motion:no-preference){.handy .karte:has(.antworten) .sagt{animation:hoch .18s ease-out}@keyframes hoch{from{transform:translateY(40px);opacity:0}}}
+/* lists and rules */
+.handy .filter{flex-wrap:nowrap;overflow-x:auto;margin:16px -16px;padding:0 16px;scrollbar-width:none}
+.handy .filter button{flex:none;min-height:44px;border-radius:22px;color:var(--ink);background:var(--paper)}
+.handy .filter [aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--on)}
+.handy .liste{border:0}.handy .liste button{grid-template-columns:52px minmax(0,1fr) auto;gap:12px;min-height:58px;align-items:center;padding:10px 2px}
+.handy .liste .stand{color:var(--soft)}.handy .liste .stand.top,.handy .plan .ok b::after{color:var(--good)}
+.handy .balken{grid-template-columns:1fr auto;grid-auto-flow:row dense}.handy .balken i{grid-column:1/-1;grid-row:auto;background:var(--rule);order:0}
+.handy .fehl{border:1px solid var(--line);border-radius:14px}.handy .fehl li{padding:14px 16px}
+.handy .tab{display:block;border:1px solid var(--line);border-radius:14px}.handy .tab tbody{display:block}
+.handy .tab tr{display:block;padding:12px 16px;border-top:1px solid var(--rule)}.handy .tab tr:first-child,.handy .tab tr:has(th+th)+tr{border-top:0}
+.handy .tab tr:has(th+th){display:none}
+.handy .tab th,.handy .tab td{display:block;border:0;padding:2px 0;min-width:0}
+.handy .kat .fragt{min-height:40px;padding:4px 10px;margin:2px 0;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.handy .tab mark{background:var(--mark)}.handy .zu td.lsg:not(.auf){min-height:34px;margin-top:6px;border-radius:6px;background:var(--rule)}
+.handy .zitate li{background:var(--teach)}
+.handy .lehrer{border-radius:10px}
+/* player, word card, message, menu */
+.handy #player{bottom:var(--fuss);flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+.handy #player .what{order:-1;flex-basis:100%}.handy #player .b{flex:1;padding:0 6px}.handy #time{display:none}
+.handy #pos{height:8px;background:linear-gradient(to right,var(--pen) var(--p,0%),var(--rule) var(--p,0%))}
+.handy #pos::-webkit-slider-thumb{width:22px;height:22px;background:var(--pen)}
+.handy #loop[aria-pressed=true]{background:var(--pen);color:var(--on)}
+.handy #wort,.handy #msg{background:var(--ink);color:var(--desk);border-radius:14px}
+.handy #wort{padding:14px 16px;max-width:calc(100vw - 24px)}.handy #wort .ton{margin-top:12px}
+.handy #msg{bottom:calc(max(var(--fuss),var(--dock)) + 14px);width:max-content}
+.willkommen{padding-top:16vh}.willkommen .go{width:100%;margin-top:22px}
+#mehr{width:calc(100vw - 32px);max-width:440px;border:0;border-radius:18px;padding:20px;background:var(--night);color:var(--ink)}
+#mehr::backdrop{background:#0009}#mehr h2{margin-bottom:8px}
+#mehr>button:not(.b),#mehr label{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:13px 2px}
+#mehr label{display:flex;justify-content:space-between;align-items:center}#mehr input{width:24px;height:24px;accent-color:var(--pen)}
+#mehr b{font-weight:600}#mehr small{display:block;color:var(--soft)}#mehr .b{margin-top:10px;width:100%;background:none}

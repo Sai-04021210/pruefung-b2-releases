@@ -1,0 +1,35 @@
+/* The word bank: the question next to a word */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.wb{position:fixed;z-index:60;display:grid;gap:2px;max-width:calc(100vw - 16px);background:#1b1b1e;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 28px #0008,0 0 0 1px #ffffff2e;font:17px/1.35 "Source Sans 3",system-ui,sans-serif}
+.wb b{font-weight:900;font-size:21px;overflow-wrap:anywhere}
+.wb span{color:#cfcdc6;font-weight:600}
+.wb p{margin:0}.wb .wb-ok{font-weight:600;color:#7fe3a8}
+.wb-ja,.wb-weg{font:900 17px/1.2 "Source Sans 3",system-ui,sans-serif;border:0;border-radius:11px;min-height:46px;padding:9px 16px;margin-top:8px;cursor:pointer}
+.wb-ja,#wort .wb-ja{background:#ffd23f;color:#1d1a12;justify-content:center}
+.wb-weg{background:#3a3b40;color:#fff}
+.wb-da{margin:9px 0 0;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.wb{animation:wb .16s}}
+@keyframes wb{from{opacity:0;transform:translateY(6px) scale(.96)}}
+#msg{pointer-events:none}
+.wb-runde{background:#fff;color:#1b1b1e}.wb-runde .wb-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0}.wb-runde .wb-chips span{background:#fff0b8;border-radius:9px;padding:4px 11px}
+.wb-runde{display:grid;gap:8px;text-align:left;border:2px solid #17803f;border-radius:14px;padding:11px 13px;margin:16px 0;font-weight:600}
+/* the switch: while it is on, a tap on an answer asks about the word */
+.wb-mod{position:fixed;z-index:4;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));font:900 16px/1 "Source Sans 3",system-ui,sans-serif;min-height:46px;padding:0 15px;border:0;border-radius:23px;background:#1b1b1e;color:#ffd23f;box-shadow:0 3px 14px #0006,0 0 0 1px #ffffff2e;cursor:pointer}
+.g-top .wb-mod{position:static;min-height:40px;padding:0 12px;box-shadow:none;border-radius:20px;flex:none}
+.wb-mod[aria-pressed=true]{background:#ffd23f;color:#1d1a12}
+.handy .wb-mod{top:calc(5px + env(safe-area-inset-top));bottom:auto;z-index:45;box-shadow:none}
+.wb-an main{outline:3px dashed #e0a800;outline-offset:-3px}
+.wb{width:min(330px,calc(100vw - 16px))}
+.wb q{quotes:"„" "“";font-size:16px;line-height:1.35;color:#e9e6dd;max-height:6.75em;overflow:auto;margin-top:2px}
+.wb-tasten{display:grid}
+.wb-satz,#wort .wb-satz{font:900 17px/1.2 "Source Sans 3",system-ui,sans-serif;border:2px solid #ffd23f;border-radius:11px;min-height:46px;padding:8px 16px;margin-top:8px;cursor:pointer;background:none;color:#ffd23f;justify-content:center}
+.wb-tasten .wb-ok{margin-top:8px}
+/* the pen */
+#striche{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+#striche path{fill:none;stroke:light-dark(#d0162c,#ff6b70);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.stift{position:fixed;z-index:4;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;background:#1b1b1e;border-radius:23px;padding:3px;box-shadow:0 3px 14px #0006,0 0 0 1px #ffffff2e}
+.stift[hidden]{display:none}
+.stift button{font:700 15px/1 "Source Sans 3",system-ui,sans-serif;color:#fff;background:none;border:0;border-radius:20px;min-height:40px;padding:0 11px;cursor:pointer}
+.stift button[aria-pressed=true]{background:#ffd23f;color:#1d1a12}
+.handy .stift{top:calc(60px + env(safe-area-inset-top));bottom:auto}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; media-src blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sprachbausteine Teil 1</title>
+<link rel="stylesheet" href="style.css?v=f03acbf8e3c7">
+<link rel="stylesheet" href="handy.css?v=f03acbf8e3c7">
+<link rel="stylesheet" href="training.css?v=f03acbf8e3c7">
+<link rel="stylesheet" href="bruecke.css?v=f03acbf8e3c7">
+<link rel="stylesheet" href="../wort.css?v=f03acbf8e3c7">
+<link rel="stylesheet" href="ipad.css?v=f03acbf8e3c7">
+<link rel="stylesheet" href="../ipad.css?v=f03acbf8e3c7">
+<link rel="manifest" href="../manifest.webmanifest?v=f03acbf8e3c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header id="top">
+  <strong>Sprachbausteine</strong>
+  <nav aria-label="Bereiche">
+    <button data-go="heute" aria-current="page">Heute</button>
+    <button data-go="alle">Alle Briefe</button>
+    <button data-go="fehler">Meine Fehler</button>
+    <button data-go="regeln">Regeln</button>
+  </nav>
+  <span id="rest"></span>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="player" hidden>
+  <button id="play" class="b">Pause</button>
+  <button id="back" class="b" aria-label="5 Sekunden zurück">−5 s</button>
+  <div class="what"><span id="trk"></span><input id="pos" type="range" min="0" max="1" step="any" value="0" aria-label="Stelle im Audio"></div>
+  <span id="time"></span>
+  <button id="speed" class="b" aria-label="Tempo ändern">1×</button>
+  <button id="loop" class="b" aria-pressed="false">Schleife</button>
+  <button id="stop" class="b" aria-label="Player schließen">✕</button>
+</div>
+<div id="wort" role="dialog" aria-label="Wort" hidden></div>
+<div id="msg" role="status" hidden></div>
+<script src="../stift.js?v=f03acbf8e3c7"></script>
+<script src="../ipad.js?v=f03acbf8e3c7"></script>
+<script src="../wort.js?v=f03acbf8e3c7"></script>
+<script src="../protokoll.js?v=f03acbf8e3c7"></script>
+<script src="bruecke.js?v=f03acbf8e3c7"></script>
+<script src="handy.js?v=f03acbf8e3c7"></script>
+<script src="saetze.js?v=f03acbf8e3c7"></script>
+<script src="mehr.js?v=f03acbf8e3c7"></script>
+<script src="bilder.js?v=f03acbf8e3c7"></script>
+<script src="weg.js?v=f03acbf8e3c7"></script>
+<script src="training.js?v=f03acbf8e3c7"></script>
+<script src="app.js?v=f03acbf8e3c7"></script>
+</body>
+</html>

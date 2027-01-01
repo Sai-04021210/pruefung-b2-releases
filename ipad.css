@@ -1,0 +1,4 @@
+/* Only in the iPad and iPhone version */
+#laden{max-width:340px;border:0;border-radius:18px;padding:22px;background:light-dark(#fff,#212329);color:inherit}
+#laden h2{margin:0 0 8px}
+#laden::backdrop{background:#0009}

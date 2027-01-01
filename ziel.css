@@ -1,0 +1,40 @@
+/* The goal of the day: circles are rounds, squares are exam tests, green is done */
+.kreise{display:flex;flex-wrap:wrap;gap:7px}
+.kreise i{width:24px;height:24px;border:3px solid light-dark(#a39f94,#77756d);border-radius:50%;display:grid;place-items:center}
+.kreise .t{border-radius:6px}
+.kreise .t::before{content:"S";font:900 12px/1 "Source Sans 3",sans-serif;font-style:normal;color:light-dark(#6d6a61,#a9a69c)}
+.kreise .da{background:light-dark(#17803f,#35b56a);border-color:light-dark(#17803f,#35b56a)}
+.kreise .da::before,.kreise .t.da::before{content:"";width:5px;height:10px;border:solid light-dark(#fff,#06210f);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+/* inside a part */
+.heuteziel{display:grid;gap:8px;justify-items:start;text-align:left;border:2px solid light-dark(#d9822b,#e89a4a);border-radius:14px;padding:11px 13px;margin:16px 0 4px;background:var(--paper);font-weight:600}
+.heuteziel.fertig{border-color:light-dark(#17803f,#35b56a)}
+@media(prefers-reduced-motion:no-preference){.end .kreise .da{animation:kreis .4s backwards}}
+@keyframes kreis{0%{transform:scale(.2)}70%{transform:scale(1.25)}}
+/* the speedometer: the needle first goes all the way round, like in a car when you start the engine */
+.tacho{position:relative;max-width:270px;margin:14px auto -4px}
+.tacho>svg{display:block;width:100%;height:auto}
+.nadel{transform-origin:120px 120px;transform:rotate(var(--w))}
+.lampe{position:absolute;bottom:4px;width:52px;height:46px;border-radius:12px;display:grid;place-items:center;background:#17181c;border:2px solid #44464d}
+.lampe.links{left:-20px}.lampe.rechts{right:-20px}
+.lampe .tier{width:42px;filter:grayscale(1) brightness(.45)}
+.lampe.an .tier{filter:none}
+.lampe.links.an{background:#5b2a07;border-color:#ffab52;box-shadow:0 0 14px #ff9f3d}
+.lampe.rechts.an{background:#0d4a29;border-color:#5fe39a;box-shadow:0 0 14px #3ed17c}
+.rennen{position:relative;padding:10px 38px 9px 10px;border-radius:14px;background:linear-gradient(light-dark(#bfe0f2,#1d3340) 26%,light-dark(#a9cf7c,#2f4a22) 27%);color:light-dark(#1b1b1e,#f1efe9)}
+.bahn{border-bottom:3px dashed light-dark(#7fa651,#4c6d38);height:42px;position:relative}
+.bahn.i{border-bottom:3px solid light-dark(#5f8636,#5d8246)}
+.bahn span{position:absolute;bottom:-1px;left:calc(var(--x)*(100% - 48px));display:flex;align-items:flex-end;gap:5px}
+.bahn .tier{width:48px;display:block;flex:none;overflow:visible}
+.bahn b{font-size:14px;line-height:1.7}
+.flagge{position:absolute;right:9px;bottom:9px;height:86px;width:26px}
+@media(prefers-reduced-motion:no-preference){
+.nadel{animation:nadel 1.7s cubic-bezier(.45,.05,.3,1) backwards}
+.lampe.links.an{animation:blink 1s 3 1.7s}
+.rennt{animation:hopp .5s ease-in-out 6 alternate}
+.geht{animation:wackel .9s ease-in-out 4 alternate}
+.zzz{animation:zzz 2.4s ease-in-out infinite}}
+@keyframes nadel{0%{transform:rotate(-120deg)}42%{transform:rotate(120deg)}80%{transform:rotate(calc(var(--w) - 7deg))}}
+@keyframes blink{50%{box-shadow:none;border-color:#44464d;background:#17181c}}
+@keyframes hopp{to{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes wackel{to{transform:rotate(-3deg)}}
+@keyframes zzz{50%{opacity:.25}}

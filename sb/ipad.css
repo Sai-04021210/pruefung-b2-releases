@@ -1,0 +1,26 @@
+/* Only in the iPad version: the phone pages in a readable column, with room for the line at the bottom of the screen. */
+.handy{-webkit-text-size-adjust:100%;text-size-adjust:100%;--rand:env(safe-area-inset-bottom,0px)}
+.handy body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.handy #top nav{padding-bottom:var(--rand)}
+#laden{max-width:340px;border:0;border-radius:18px;padding:22px;background:var(--night);color:var(--ink)}
+.handy{--fuss:calc(56px + var(--rand));--seitlich:max(18px,calc(50vw - 380px))}
+.handy.tief:has(#fuss:not([hidden])){--fuss:calc(76px + var(--rand))}
+.handy #fuss{padding:12px var(--seitlich) calc(12px + var(--rand))}
+.handy .tun{padding-bottom:calc(12px + var(--rand))}
+.handy .karte:has(.antworten) .sagt{padding:18px var(--seitlich) calc(14px + var(--rand))}
+.handy #player{padding-inline:var(--seitlich)}
+.handy main>*{max-width:760px;margin-inline:auto}
+@media (min-width:700px){
+  .handy main>.spiel{max-width:640px}
+  .handy .spiel .karte{padding:28px}.handy .spiel .karte .frage{font-size:25px}
+  .handy .spiel .antworten button,.handy .spiel .antworten.zwei button{min-height:80px;font-size:21px}
+  .handy .papier{padding:28px 30px 20px;font-size:18px}
+}
+/* lying flat: the answers stand next to the letter, not on top of it */
+@media (min-width:1000px) and (orientation:landscape){
+  .handy{--spalte:380px}
+  .handy main>.start{max-width:560px}.handy .start .szene{margin-inline:0;border-radius:0 0 18px 18px}
+  .handy main:has(section.jetzt:not(.geloest) .neben){padding-right:calc(var(--spalte) + 20px)}
+  .handy section.jetzt .neben{left:auto;top:57px;width:var(--spalte);max-height:none;border-top:0;border-left:1px solid var(--line);box-shadow:none}
+  .handy section.jetzt .griff{pointer-events:none}.handy section.jetzt .griff::after{display:none}
+}

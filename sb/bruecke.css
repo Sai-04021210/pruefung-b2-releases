@@ -1,0 +1,6 @@
+/* The way back to all parts, in front of the title */
+.handy:not(.tief) #top{padding-left:4px;gap:4px}
+#alleTeile{display:grid;place-items:center;width:46px;height:48px;background:none;border:0;padding:0}
+#alleTeile::before{content:"";width:11px;height:11px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(3px) rotate(45deg)}
+.handy.tief #alleTeile{display:none}
+@media(max-width:380px){.handy #top strong{font-size:17px}.handy #rest{font-size:13px}}

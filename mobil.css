@@ -1,0 +1,8 @@
+/* On a phone or iPad: the way back to all parts, and room for the edges of the screen. */
+body{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.g-card{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.top .zur{display:grid;place-items:center;min-width:46px;padding:6px 6px 4px}
+.top .zur svg{width:24px;height:24px}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;z-index:9}

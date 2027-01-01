@@ -1,0 +1,87 @@
+/* Only in the Android app: the training page and its rounds. Colours come from handy.css. */
+.handy{--orange:#d9480f;--stein:#cdd9e0;--strichfarbe:#2b3a45;--schild:#ffd23f;--schildtext:#1b1a12;--rot:#c8102e;--himmel:#dcebf5;--sonne:#ffd766;--fern:#b9cfdb;--fels:#a9c3a0;--wald:#3f7a55;--hoehe:#8fb088;--schnee:#fff;--spur:#fff}
+@media (prefers-color-scheme:dark){.handy{--orange:#ff8a4c;--stein:#40535f;--strichfarbe:#dbe5ea;--schild:#f2c230;--schildtext:#1b1a12;--rot:#ff5a66;--himmel:#14202b;--sonne:#e9e4c9;--fern:#22343f;--fels:#2c4a3d;--wald:#16301f;--hoehe:#3d6150;--schnee:#c9d6dc;--spur:#8fa9a0}}
+/* the drawings (bilder.js): orange is always what the word means */
+.bild{display:block;width:120px;height:80px;overflow:visible}
+.bild *{stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:none}
+.bild :is(.l,.f,.p){stroke:var(--strichfarbe);stroke-width:2.6}.bild .f{fill:var(--stein)}.bild .p{fill:var(--paper)}
+.bild .d{stroke:var(--strichfarbe);stroke-width:2.6;stroke-dasharray:1 6}
+.bild .h{fill:var(--orange);stroke:var(--orange);stroke-width:2}.bild .hl{stroke:var(--orange);stroke-width:4}.bild .hr{stroke:var(--orange);stroke-width:5}.bild .hs{stroke:var(--orange);stroke-width:9}
+.bild .s{stroke:var(--stein);stroke-width:9}.bild .s1{stroke:var(--stein);stroke-width:3}.bild .w{stroke:var(--paper);stroke-width:4.5}.bild .k{fill:var(--strichfarbe)}
+.bild text{font:600 12px system-ui,Roboto,sans-serif}.bild .t{fill:var(--soft)}.bild .tg{fill:var(--strichfarbe);font-size:19px}.bild .tw{fill:var(--paper);font-size:21px;font-weight:700}.bild .tq{fill:var(--orange);font-size:28px;font-weight:700}
+.start{display:flex;flex-direction:column;align-items:stretch}
+.mitte{text-align:center}.start>.mitte{color:var(--soft);margin:12px 0 18px}.still{color:var(--soft)}
+.heute{display:flex;justify-content:center;align-items:center;gap:10px;margin:6px 0 18px;color:var(--soft);font-size:15px}
+.punktreihe{display:flex;gap:6px}.punktreihe i{width:12px;height:12px;border-radius:50%;border:2px solid var(--good)}.punktreihe .an{background:var(--good)}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kachel{display:grid;gap:2px;min-height:76px;padding:12px 14px;text-align:left;align-content:center;background:var(--paper);border:1px solid var(--line);border-radius:14px}.kachel b{font-size:17px}.kachel small{color:var(--soft)}
+.beweis{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--goodbg)}
+.start .zeile{margin-top:10px;min-height:52px;padding:0 14px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;font-weight:600}
+.start h2{margin:34px 0 4px;font-size:22px}.start h3{margin:20px 0 8px;font-size:15px;color:var(--soft);font-weight:600}
+.steine{display:flex;flex-wrap:wrap;gap:8px}
+.handy .stein{min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--soft);font-size:15px;text-align:left}
+.handy .stein.arbeit{background:var(--press);border-color:var(--pen);color:var(--ink)}
+.handy .stein.fest{background:var(--goodbg);border-color:var(--good);color:var(--good);font-weight:600}
+/* the mountain: how far you are, and where the plan is today */
+.handy main:has(>.start){padding-top:0}
+.szene{position:relative;margin:0 calc(50% - 50vw);background:var(--himmel);overflow:hidden}
+.berg{display:block;width:100%;height:auto;aspect-ratio:360/312}
+.berg .sonne{fill:var(--sonne)}.berg .fern{fill:var(--fern)}.berg .fels{fill:var(--fels)}.berg .schnee{fill:var(--schnee)}.berg .baum{fill:var(--wald)}.berg .hoehe{fill:none;stroke:var(--hoehe);stroke-width:1.4}
+.berg :is(.spur,.gegangen){fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:5}.berg .spur{stroke:var(--spur);stroke-dasharray:1 9}.berg .gegangen{stroke:var(--rot)}
+.berg .mast{stroke:var(--strichfarbe);stroke-width:2.5}.berg .fahne{fill:var(--rot)}
+.berg text{font:700 12px system-ui,Roboto,sans-serif}.berg .plan circle{fill:var(--paper);stroke:var(--strichfarbe);stroke-width:3}.berg .plan text{fill:var(--strichfarbe);paint-order:stroke;stroke:var(--fels);stroke-width:4px}
+.berg .du path{fill:var(--schild);stroke:var(--schildtext);stroke-width:2}.berg .du text{fill:var(--schildtext)}
+.tafelschrift{position:absolute;left:18px;top:14px;display:grid;color:var(--ink);font-size:15px;line-height:1.35}.tafelschrift b{font-size:52px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* the signpost, as on a hiking trail */
+.handy .start>.los.go,.handy .spiel>.los.go{position:relative;display:grid;align-content:center;gap:1px;min-height:76px;font-size:21px;font-weight:700;width:100%;padding:0 44px 0 22px;justify-items:start;text-align:left;background:var(--schild)!important;color:var(--schildtext);border-radius:8px 0 0 8px;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}
+.handy .start>.los.go{margin-top:-20px}.los small{font-size:15px;font-weight:500}.start>.los::after{content:"";position:absolute;right:42px;top:0;bottom:0;width:21px;background:linear-gradient(90deg,var(--rot) 33.3%,#fff 0 66.6%,var(--rot) 0)}
+.start>.stand{margin-top:16px;text-align:center;font-size:18px;font-weight:700;text-wrap:balance}.start>.stand.hinten{color:var(--orange)}
+.kachel .bild{width:54px;height:36px;margin:0 0 4px -8px}
+.schrank{display:grid;grid-template-columns:repeat(3,auto) 1fr;align-items:center;gap:14px;margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.schrank>div{display:grid;justify-items:center;font-variant-numeric:tabular-nums}.schrank .leer{opacity:.35}.schrank .rekord{justify-items:start;padding-left:14px;border-left:1px solid var(--line);font-size:14px;line-height:1.3;color:var(--soft)}.schrank .rekord b{font-size:24px;color:var(--ink)}
+.medaille{width:36px;height:46px}.medaille .band{fill:var(--rot)}.medaille circle{fill:#e0a80d}.medaille.m1 circle{fill:#a9b4bb}.medaille.m2 circle{fill:#bf7a45}.medaille .rand{stroke:#fff9;stroke-width:2}.medaille text{font:800 24px system-ui,Roboto,sans-serif;fill:#1b1a12}
+/* stations on a winding trail */
+.pfad{position:relative;margin-top:14px}.faden{position:absolute;left:0;top:0;overflow:visible}.faden path{fill:none;stroke:var(--rot);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 10}
+.handy .station{position:relative;display:flex;align-items:center;gap:14px;width:auto;height:104px;padding:0;background:none;border:0;text-align:left}
+.kreis{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(closest-side,var(--paper) 86%,#0000 87%),conic-gradient(var(--good) 0 var(--fest),color-mix(in srgb,var(--pen) 55%,var(--line)) var(--fest) var(--arbeit),var(--line) var(--arbeit) 100%)}
+.kreis .bild{width:60px;height:40px}.station.fertig .kreis{background:radial-gradient(closest-side,var(--goodbg) 86%,var(--good) 87%)}.station.hier .kreis{box-shadow:0 0 0 4px var(--schild)}
+.station .name{display:grid;line-height:1.3}.station .name b{font-size:17px}.station small{color:var(--soft);font-size:14px}.station em{justify-self:start;padding:1px 8px;border-radius:5px;background:var(--schild);color:var(--schildtext);font:700 12.5px var(--ui)}.station.fertig small{color:var(--good);font-weight:600}
+.stationskopf{display:grid;justify-items:center;text-align:center;margin-bottom:16px}.stationskopf h1{margin-top:6px;font-size:26px}.wortliste{display:grid;gap:8px;margin-top:18px}
+.handy .wortzeile{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:12px;min-height:68px;padding:8px 12px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px}.wortzeile .bild{width:72px;height:48px}.wortzeile>span{display:grid}.wortzeile small{color:var(--soft);font-size:14px;line-height:1.3}
+.wortzeile .stufen{display:flex;gap:4px}.stufen i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--good)}.stufen .an{background:var(--good)}
+/* sentence order, and two words side by side */
+.reihen{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px}.bau{display:flex;gap:4px;font-size:15px}.bau>*{padding:3px 9px;border-radius:6px;background:var(--press);font-weight:600}.bau b{background:var(--ink);color:var(--paper)}.bau .v{background:var(--orange);color:var(--paper)}
+.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tafel{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 6px;border-radius:12px;border:2px solid var(--good)}.tafel.schlecht{border-color:var(--bad)}.tafel .bild{width:78px;height:52px}.tafel .bau{font-size:13px;gap:3px}.tafel .bau>*{padding:2px 6px}
+/* a round */
+.unterlauf{display:flex;justify-content:space-between;min-height:20px;margin:-8px 0 10px;font-size:14px;font-weight:600;color:var(--good)}.rennen{color:var(--soft);font-variant-numeric:tabular-nums}.rennen.vorn{color:var(--good)}
+.gross-bild{width:168px;height:112px;margin:0 auto}.bildfeld{position:relative;margin:-4px 0 4px}.spiel .bildfeld .marke{position:absolute;left:0;top:0}.spiel .karte>.gross-bild{margin:6px auto 20px}
+.nicht{display:flex;align-items:center;gap:12px;margin-top:14px;padding:8px 12px;border-radius:10px;background:var(--teach);font-size:15px;line-height:1.35}.nicht .bild{flex:none;width:60px;height:40px}
+.handy .spiel .antworten.bilder:not(.zwei){grid-template-columns:1fr 1fr}.handy .spiel .bilder.zwei button{display:grid;place-items:center;min-height:104px}
+.schluss>.medaille{display:block;width:84px;height:106px;margin:0 auto 4px}.duell{display:grid;gap:8px;margin:18px 0 14px}.duell>div{display:grid;grid-template-columns:96px 1fr 38px;align-items:center;gap:10px;font-size:15px}.duell>div>div{height:16px;border-radius:4px;background:var(--desk)}.duell i{display:block;height:100%;border-radius:4px;background:var(--stein)}.duell .du{background:var(--schild)}.duell b{text-align:right;font-variant-numeric:tabular-nums}.duell small{text-align:right;color:var(--soft)}.duell p{font-weight:700;color:var(--good);text-align:center}
+
+.lauf{display:flex;align-items:center;gap:12px;min-height:24px;margin-bottom:14px}
+.strich{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.strich i{display:block;height:100%;width:0;border-radius:5px;background:var(--good);transition:width .25s ease-out}
+.serie{min-width:18px;color:var(--good);font-weight:700;font-variant-numeric:tabular-nums}
+.auftrag{color:var(--soft);font-size:15px;margin-bottom:10px}
+.handy .spiel .karte .frage{font-size:21px;line-height:1.6;margin-bottom:18px}
+.spiel .loch{display:inline-block;min-width:64px;padding:0 8px;border-radius:6px 6px 0 0;background:var(--mark);border-bottom:3px solid var(--pen);text-align:center;line-height:1.35}
+.spiel .loch.voll{background:var(--goodbg);border-color:var(--good);color:var(--good);font-weight:700}.spiel .loch.bau{white-space:nowrap;letter-spacing:.04em}
+.handy .spiel .antworten button{min-height:56px;font-size:18px;font-weight:600}
+.spiel .antworten.zwei{grid-template-columns:1fr 1fr}.handy .spiel .antworten.zwei button{min-height:72px}
+.handy .spiel .stellen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;font-size:20px}
+.handy .spiel .stellen .platz{min-width:42px;min-height:48px;padding:0 6px;border:2px dashed var(--pen);border-radius:10px;font-size:18px}
+.handy .spiel .stellen .platz:disabled:not(.gut,.schlecht){border-color:var(--line)}.verb{color:var(--pen)}
+.kacheln{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kacheln button{width:52px;height:56px;border:1px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--paper);font-size:22px;font-weight:700}.kacheln button:disabled{opacity:.25}
+.kacheln .nein{border-color:var(--bad);color:var(--bad)}
+.handy .sicher{margin-top:16px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:none;color:var(--soft)}
+.handy .sicher[aria-pressed=true]{border-color:var(--pen);background:var(--press);color:var(--pen);font-weight:600}
+.spiel .marke{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--mark);font-size:14px;font-weight:700}.neu .gross{margin:0 0 2px}.neu .sinn{font-size:18px;margin-top:10px}.neu .beispiel{margin-top:4px;font-size:17px}
+.knoepfe{margin-top:16px}.handy .knoepfe:has(.ton){grid-template-columns:auto 1fr}.handy .knoepfe:not(:has(.ton)){grid-template-columns:1fr}.handy .knoepfe>*{min-height:52px;margin:0}
+.handy .spiel .karte .sagt:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:26;margin:0;padding:18px 18px 14px;border-top:3px solid var(--good);background:var(--night);box-shadow:0 -8px 30px #0b1a2a33;max-height:60vh;overflow:auto}
+.handy .spiel .karte .sagt.falsch:not([hidden]){border-top-color:var(--bad)}
+.handy .spiel .sagt strong{color:var(--good)}.handy .spiel .sagt.falsch strong{color:var(--bad)}
+.ganz{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--teach);font-weight:600}
+.handy .schluss .gross{text-align:center;font-size:46px}.schluss>.still{text-align:center}.schluss h2{margin:22px 0 8px;font-size:17px}.schluss .go{width:100%;margin-top:26px}.schluss .b{width:100%;margin-top:10px}.schluss .mitte{margin-top:10px;font-size:15px}
+.handy .plan li[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.nein{animation:nein .2s}@keyframes nein{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.spiel .karte{animation:rein .16s ease-out}@keyframes rein{from{opacity:0}}.schluss>.medaille{animation:medaille .45s cubic-bezier(.2,1.4,.4,1)}@keyframes medaille{from{transform:translateY(-40px) scale(.6);opacity:0}}}
